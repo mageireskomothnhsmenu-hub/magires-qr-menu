@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="el">
+<!-- QR menu: Οι Μάγειρες της Κομοτηνής. Το μενού έρχεται ζωντανά από το fagi.gr μέσω /api/menu (netlify/functions/menu.mjs). Αν αυτό αποτύχει, δείχνει το menu.json. -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#e23b3b">
+<title>Οι Μάγειρες της Κομοτηνής | Μενού</title>
+<meta name="claude:search" content="Ψηφιακός κατάλογος (QR menu) εστιατορίου με μαγειρευτά φαγητά, για κινητό. Ο επισκέπτης βλέπει τα πιάτα ημέρας και τον κατάλογο με τιμές ανά κατηγορία, και ψάχνει πιάτο. Νεανικό στυλ με έντονο κόκκινο, κίτρινο και μαύρο, στρογγυλεμένες κάρτες και φωτογραφίες σε κύκλο.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--red:#e23b3b;--red-d:#b8262b;--yel:#ffd23f;--ink:#17171a;--muted:#6b6b72;--bg:#f6f4f1;--line:#e8e4de}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:120px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 Commissioner,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+header{background:var(--red);color:#fff;text-align:center;padding:26px 16px 30px;position:relative;overflow:hidden}
+header::before,header::after{content:"";position:absolute;border-radius:50%;background:var(--yel);opacity:.95}
+header::before{width:120px;height:120px;left:-40px;top:-46px}
+header::after{width:70px;height:70px;right:-18px;bottom:-24px;background:#fff;opacity:.18}
+.logo{width:150px;height:auto;border-radius:22px;display:block;margin:0 auto;border:4px solid #fff;box-shadow:6px 6px 0 var(--ink);transform:rotate(-3deg);position:relative}
+header h1{font-size:clamp(26px,7vw,36px);font-weight:900;line-height:1.05;margin:20px 0 6px;letter-spacing:-.5px;position:relative}
+header p{margin:0;font-size:15px;font-weight:600;opacity:.92;position:relative}
+.stu{display:inline-flex;align-items:center;gap:8px;margin-top:16px;background:var(--yel);color:var(--ink);font:inherit;font-weight:800;font-size:15px;border:2px solid var(--ink);border-radius:999px;padding:10px 16px;box-shadow:3px 3px 0 var(--ink);cursor:pointer;position:relative}
+.stu b{background:var(--ink);color:var(--yel);border-radius:999px;padding:2px 9px;font-size:14px}
+.bar{position:sticky;top:0;z-index:10;background:rgba(246,244,241,.95);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:12px 0 10px;border-bottom:1px solid var(--line)}
+.search{display:flex;align-items:center;gap:8px;margin:0 14px 10px;background:#fff;border:2px solid var(--ink);border-radius:14px;padding:0 12px}
+.search svg{flex:none}
+.search input{flex:1;border:0;outline:0;background:none;font:inherit;font-size:16px;font-weight:600;padding:10px 0;color:var(--ink)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:0 14px 3px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:2px solid var(--ink);background:#fff;color:var(--ink);border-radius:999px;padding:7px 14px;font:inherit;font-size:14px;font-weight:700;white-space:nowrap;cursor:pointer}
+.chip.on{background:var(--ink);color:var(--yel)}
+main{max-width:880px;margin:0 auto;padding:6px 14px 30px}
+section{padding-top:22px}
+h2{font-weight:900;font-size:24px;letter-spacing:-.3px;margin:4px 2px 12px;display:flex;align-items:center;gap:10px}
+h2 span{font-size:13px;font-weight:800;background:var(--red);color:#fff;border-radius:999px;padding:2px 9px}
+.note{margin:-4px 2px 12px;font-size:13px;font-weight:600;color:var(--red-d)}
+.list{display:grid;grid-template-columns:minmax(0,1fr);gap:9px}
+.it{display:flex;align-items:center;gap:12px;background:#fff;border-radius:18px;padding:9px 14px 9px 9px;min-height:56px;box-shadow:0 1px 0 var(--line),0 2px 10px rgba(23,23,26,.05)}
+.it.np{padding-left:16px}
+.th{flex:none;width:56px;height:56px;border-radius:50%;object-fit:cover;background:#eee;border:3px solid var(--yel)}
+.nm{flex:1;font-size:15.5px;font-weight:700;line-height:1.25}
+.pr{flex:none;font-weight:900;font-size:15px;white-space:nowrap;background:var(--yel);border-radius:10px;padding:5px 9px}
+.today{background:var(--ink);color:#fff;border-radius:24px;padding:18px 14px 14px;margin-top:18px}
+.today h2{color:#fff;margin-top:0;font-size:26px}.today h2 span{background:var(--yel);color:var(--ink)}
+.today .it{color:var(--ink)}
+.today .pr{background:var(--red);color:#fff}
+.today .th{border-color:var(--red)}
+.tnote{margin:-6px 2px 14px;font-size:13.5px;font-weight:600;color:#c9c9cf}
+.empty{display:none;text-align:center;color:var(--muted);padding:40px 10px;font-weight:600}
+.info{margin:34px 0 0;background:var(--red);color:#fff;border-radius:24px;padding:22px 16px;text-align:center}
+.info b{display:block;font-size:20px;font-weight:900;margin-bottom:6px}
+.info div{font-size:14.5px;line-height:1.6;font-weight:600}
+.info a{color:#fff}
+.btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+.btn{text-decoration:none;font-weight:800;font-size:14.5px;border-radius:14px;padding:12px 18px;background:var(--yel);color:var(--ink)!important;border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink)}
+.btn.alt{background:#fff}
+footer{text-align:center;color:var(--muted);font-size:12.5px;font-weight:600;padding:8px 16px 28px}
+@media(min-width:640px){.list{grid-template-columns:repeat(2,minmax(0,1fr))}.logo{width:170px}}
+</style>
+</head>
+<body>
+<header>
+  <img class="logo" src="logo.jpg" width="150" height="135" alt="Οι Μάγειρες της Κομοτηνής">
+  <h1>Σπιτικό φαγητό,<br>με γεύση παράδοσης</h1>
+  <p>Πλατεία Ειρήνης 61 · Δευ–Σάβ 11:30–17:00</p>
+</header>
+<div class="bar">
+  <label class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Τι τρώμε σήμερα;" autocomplete="off"></label>
+  <nav class="chips" id="chips"></nav>
+</div>
+<main>
+  <div id="menu"><p class="empty" style="display:block">Φόρτωση μενού…</p></div>
+  <p class="empty" id="empty" style="display:none">Δεν βρέθηκε πιάτο με αυτό το όνομα.</p>
+  <div class="info">
+    <b>Οι Μάγειρες της Κομοτηνής</b>
+    <div>Πλατεία Ειρήνης 61, Κομοτηνή<br>Δευτέρα–Σάββατο 11:30–17:00 · Κυριακή κλειστά<br>Τηλ. <a href="tel:+302531025005">2531 025005</a></div>
+    <div class="btns">
+      <a class="btn" href="tel:+302531025005">Καλέστε μας</a>
+      <a class="btn alt" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=%CE%A0%CE%BB%CE%B1%CF%84%CE%B5%CE%AF%CE%B1+%CE%95%CE%B9%CF%81%CE%AE%CE%BD%CE%B7%CF%82+61+%CE%9A%CE%BF%CE%BC%CE%BF%CF%84%CE%B7%CE%BD%CE%AE">Οδηγίες χάρτη</a>
+    </div>
+  </div>
+</main>
+<footer>Οι τιμές είναι σε ευρώ.</footer>
+<script>
+{
+const $ = id => document.getElementById(id);
+const menu = $('menu'), chips = $('chips'), q = $('q');
+const norm = s => String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/ς/g,'σ');
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const price = p => (Number(String(p).replace(',','.'))||0).toFixed(2).replace('.',',') + ' €';
+const row = it => { const i = /^https:\/\/images\.fagi\.gr\//.test(it.img||'') ? esc(it.img) : ''; return `<div class="it${i?'':' np'}" data-k="${esc(norm(it.name))}">${i?`<img class="th" loading="lazy" alt="" src="${i}" onerror="this.remove()">`:''}<span class="nm">${esc(it.name)}</span><span class="pr">${esc(price(it.price))}</span></div>`; };
+const DAYS = ['Κυριακή','Δευτέρα','Τρίτη','Τετάρτη','Πέμπτη','Παρασκευή','Σάββατο'];
+const iso = d => d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+let cur = -2;
+function setOn(i){ [...chips.children].forEach((c,j) => c.classList.toggle('on', j===i)); const c = chips.children[i]; if (c) chips.scrollTo({left:c.offsetLeft-14, behavior:'smooth'}); }
+function onScroll(){ let best = 0; menu.querySelectorAll('section').forEach((s,i) => { if (s.style.display!=='none' && s.getBoundingClientRect().top < 150) best = i; }); if (best!==cur){ cur=best; setOn(best); } }
+function filter(){
+  const t = norm(q.value.trim()); let any = false;
+  menu.querySelectorAll('section').forEach(s => { let n=0; s.querySelectorAll('.it').forEach(it => { const ok = !t || it.dataset.k.includes(t); it.style.display = ok?'':'none'; if (ok) n++; }); s.style.display = n?'':'none'; if (n) any=true; });
+  $('empty').style.display = any ? 'none' : 'block';
+}
+function render(m){
+  const cats = (m.categories||[]).filter(c => c.items && c.items.length);
+  const d = new Date(m.date+'T12:00:00'), now = new Date();
+  menu.innerHTML = cats.map((c,i) => {
+    const today = /ημερ/i.test(norm(c.name));
+    let note = c.note ? `<p class="${today?'tnote':'note'}">${esc(c.note)}</p>` : '';
+    if (today) note = `<p class="tnote">${(m.live || m.date===iso(now)) ? 'Σήμερα, '+DAYS[now.getDay()]+'. Ρωτήστε μας αν κάποιο έχει τελειώσει.' : 'Τελευταία ενημέρωση: '+DAYS[d.getDay()]+' '+d.getDate()+'/'+(d.getMonth()+1)+'. Ρωτήστε μας για τα σημερινά πιάτα.'}</p>`;
+    return `<section id="c${i}"${today?' class="today"':''}><h2>${esc(c.name)} <span>${c.items.length}</span></h2>${note}<div class="list">${c.items.map(row).join('')}</div></section>`;
+  }).join('');
+  chips.innerHTML = cats.map((c,i) => `<button class="chip" type="button" data-i="${i}">${esc(c.name)}</button>`).join('');
+  chips.querySelectorAll('.chip').forEach(b => b.onclick = () => { q.value=''; filter(); $('c'+b.dataset.i).scrollIntoView({behavior:'smooth'}); });
+  cur = -2; onScroll();
+}
+addEventListener('scroll', onScroll, {passive:true});
+q.addEventListener('input', filter);
+const get = u => fetch(u,{cache:'no-store'}).then(r => { if (!r.ok) throw r.status; return r.json(); });
+get('/api/menu').catch(() => get('menu.json')).then(render).catch(() => { menu.innerHTML = '<p class="empty" style="display:block">Το μενού δεν φορτώθηκε. Ρωτήστε μας ή δοκιμάστε ξανά.</p>'; });
+}
+</script>
+</body>
+</html>
