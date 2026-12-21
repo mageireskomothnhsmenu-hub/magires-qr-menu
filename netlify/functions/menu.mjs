@@ -7,7 +7,7 @@ const FAGI = 'https://www.fagi.gr/komotini/eshops/mageireskomotinis/';
 
 export default async () => {
   try {
-    const res = await fetch(FAGI, { headers: { 'User-Agent': 'Mozilla/5.0 (QR menu Οι Μάγειρες της Κομοτηνής)', 'Accept-Language': 'el' } });
+    const res = await fetch(FAGI, { headers: { 'User-Agent': 'Mozilla/5.0 (QR menu mageireskomotinis)', 'Accept-Language': 'el' } });
     if (!res.ok) throw new Error('fagi.gr answered ' + res.status);
     const categories = parseMenu(await res.text())
       .map(c => ({ ...c, items: c.items.filter(i => !i.unavailable) }))
